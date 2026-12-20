@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Test Crossverse: 3 steps</title>
+<meta name="theme-color" content="#14204a">
+<style>
+  :root { --ink:#141a33; --soft:#4a5372; --brand:#1f3a8a; --brand2:#d9a93a; --ok:#18b26b; --card:#fff; }
+  * { box-sizing:border-box; }
+  html { background:linear-gradient(170deg,#0e1738 0%,#1a2b66 55%,#243a86 100%); min-height:100%; }
+  body { margin:0; font:18px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); min-height:100vh; }
+  main { max-width:520px; margin:0 auto; padding:22px 16px 40px; }
+  h1 { color:#fff; font-size:32px; line-height:1.1; margin:6px 0 4px; text-shadow:0 2px 0 rgba(0,0,0,.18); }
+  .logo { display:block; border-radius:20px; margin:4px 0 12px; box-shadow:0 6px 18px rgba(0,0,0,.35); }
+  .sub { color:#fff; opacity:.95; margin:0 0 16px; font-size:17px; }
+  .lang { float:right; background:rgba(255,255,255,.22); color:#fff; border:0; border-radius:999px; padding:6px 12px; font:600 14px system-ui; }
+  .card { background:var(--card); border-radius:20px; padding:16px; margin:14px 0; box-shadow:0 8px 24px rgba(0,8,40,.35); }
+  .tip { background:#fff8e1; border:2px solid #d9a93a; }
+  .tip .head { display:block; margin-bottom:4px; }
+  .step { display:flex; gap:12px; align-items:flex-start; }
+  .num { flex:0 0 40px; height:40px; border-radius:50%; background:var(--brand); color:#fff; font:800 20px system-ui;
+    display:flex; align-items:center; justify-content:center; }
+  .done .num { background:var(--ok); }
+  .done .num::after { content:"✓"; }
+  .done .num span { display:none; }
+  .body { flex:1; min-width:0; }
+  .body h2 { margin:4px 0 4px; font-size:20px; }
+  .body p { margin:0 0 10px; color:var(--soft); }
+  a.btn { display:block; text-align:center; text-decoration:none; color:#fff; font:800 19px system-ui; padding:15px 12px;
+    border-radius:14px; background:linear-gradient(180deg,#e6bd55,#c8962a); box-shadow:0 4px 0 #8f6a17; color:#1b1404; }
+  a.btn:active { transform:translateY(3px); box-shadow:0 1px 0 #8f6a17; }
+  .done a.btn { background:linear-gradient(180deg,#3fd08a,#18a560); box-shadow:0 4px 0 #0f7a45; color:#fff; }
+  .small { font-size:15px; color:var(--soft); margin:16px 0 0; }
+  details { margin-top:6px; }
+  summary { font-weight:700; cursor:pointer; padding:4px 0; }
+  .help li { margin:6px 0; }
+  .warn { display:none; background:#ffe3e3; border:2px solid #ff8a8a; }
+  .warn.show { display:block; }
+  footer { color:#fff; opacity:.85; text-align:center; font-size:13px; margin-top:20px; }
+  [data-l="es"] { display:none; }
+  html[lang="es"] [data-l="en"] { display:none; }
+  html[lang="es"] [data-l="es"] { display:revert; }
+</style>
+</head>
+<body>
+<main>
+  <button class="lang" id="lang" type="button"><span data-l="en">Español</span><span data-l="es">English</span></button>
+  <img class="logo" src="icon.png" width="84" height="84" alt="Crossverse">
+  <h1><span data-l="en">Test Crossverse!</span><span data-l="es">¡Prueba Crossverse!</span></h1>
+  <p class="sub"><span data-l="en">3 quick steps on your Android phone. Do them in order.</span><span data-l="es">3 pasos rápidos en tu teléfono Android. Hazlos en orden.</span></p>
+
+  <div class="card warn" id="notandroid">
+    <span data-l="en"><b>Open this page on your Android phone.</b> This test is for Android phones only. Scan the QR code with the phone's camera.</span>
+    <span data-l="es"><b>Abre esta página en tu teléfono Android.</b> Esta prueba es solo para teléfonos Android. Escanea el código QR con la cámara del teléfono.</span>
+  </div>
+
+  <div class="card tip">
+    <span data-l="en"><b class="head">Use ONE Google account for all 3 steps.</b>
+      Not sure which one? Open the <b>Play Store</b> app and tap your picture at the top right: that's the account to use.
+      Have more than one Google account on this phone? In step 1, join with <b>each</b> of them, and the app will install no matter which account your Play Store uses.</span>
+    <span data-l="es"><b class="head">Usa UNA sola cuenta de Google en los 3 pasos.</b>
+      ¿No sabes cuál? Abre la app <b>Play Store</b> y toca tu foto arriba a la derecha: esa es la cuenta que debes usar.
+      ¿Tienes más de una cuenta de Google en este teléfono? En el paso 1, únete con <b>cada una</b>, y la app se instalará sin importar qué cuenta use tu Play Store.</span>
+  </div>
+
+  <div class="card step" id="s1">
+    <div class="num"><span>1</span></div>
+    <div class="body">
+      <h2><span data-l="en">Join the tester group</span><span data-l="es">Únete al grupo de prueba</span></h2>
+      <p><span data-l="en">Tap the button, then tap <b>Join group</b>. Check the account picture at the top right first.</span><span data-l="es">Toca el botón y luego <b>Unirse al grupo</b> (Join group). Antes, revisa la foto de la cuenta arriba a la derecha.</span></p>
+      <a class="btn" data-step="1" href="https://groups.google.com/g/crossverse-testers" target="_blank" rel="noopener"><span data-l="en">1 · Join the group</span><span data-l="es">1 · Unirme al grupo</span></a>
+      <p class="small"><span data-l="en">Then come back to this page.</span><span data-l="es">Después vuelve a esta página.</span></p>
+    </div>
+  </div>
+
+  <div class="card step" id="s2">
+    <div class="num"><span>2</span></div>
+    <div class="body">
+      <h2><span data-l="en">Become a tester</span><span data-l="es">Hazte probador</span></h2>
+      <p><span data-l="en">Tap the button, then tap <b>Become a tester</b>. Same account as step 1.</span><span data-l="es">Toca el botón y luego <b>Hacerme probador</b> (Become a tester). La misma cuenta del paso 1.</span></p>
+      <a class="btn" data-step="2" href="https://play.google.com/apps/testing/com.crossverse.app" target="_blank" rel="noopener"><span data-l="en">2 · Become a tester</span><span data-l="es">2 · Hacerme probador</span></a>
+      <p class="small"><span data-l="en">If it says the app is not available, wait 1 minute after step 1 and tap again.</span><span data-l="es">Si dice que la app no está disponible, espera 1 minuto después del paso 1 y vuelve a tocar.</span></p>
+    </div>
+  </div>
+
+  <div class="card step" id="s3">
+    <div class="num"><span>3</span></div>
+    <div class="body">
+      <h2><span data-l="en">Install Crossverse</span><span data-l="es">Instala Crossverse</span></h2>
+      <p><span data-l="en">Opens the Play Store app. Tap <b>Install</b>.</span><span data-l="es">Abre la app Play Store. Toca <b>Instalar</b>.</span></p>
+      <a class="btn" data-step="3" id="install" href="https://play.google.com/store/apps/details?id=com.crossverse.app"><span data-l="en">3 · Install from Play Store</span><span data-l="es">3 · Instalar desde Play Store</span></a>
+    </div>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary><span data-l="en">No Install button? "Item not found"? Tap here</span><span data-l="es">¿No aparece Instalar? ¿"No se encontró"? Toca aquí</span></summary>
+      <ol class="help" data-l="en">
+        <li><b>Wrong account in the Play Store</b> (most common): in the Play Store tap your picture at the top right and pick the account you used in steps 1 and 2. Then tap step 3 again.</li>
+        <li>Or join the group (step 1) and become a tester (step 2) <b>with the account the Play Store already uses</b>.</li>
+        <li><b>Just finished step 2?</b> Google can take up to 15 minutes. Close the Play Store, wait a bit, and tap step 3 again.</li>
+        <li>Still stuck? Open the Play Store, search <b>Crossverse Bible Crossword</b>, and install it there.</li>
+      </ol>
+      <ol class="help" data-l="es">
+        <li><b>Cuenta equivocada en la Play Store</b> (lo más común): en la Play Store toca tu foto arriba a la derecha y elige la cuenta que usaste en los pasos 1 y 2. Luego vuelve a tocar el paso 3.</li>
+        <li>O únete al grupo (paso 1) y hazte probador (paso 2) <b>con la cuenta que ya usa la Play Store</b>.</li>
+        <li><b>¿Acabas de hacer el paso 2?</b> Google puede tardar hasta 15 minutos. Cierra la Play Store, espera un poco y toca el paso 3 otra vez.</li>
+        <li>¿Sigue sin funcionar? Abre la Play Store, busca <b>Crossverse Bible Crossword</b> e instálala desde ahí.</li>
+      </ol>
+    </details>
+  </div>
+
+  <footer><span data-l="en">Crossverse test for Android · Thanks for helping!</span><span data-l="es">Prueba de Crossverse para Android · ¡Gracias por ayudar!</span></footer>
+</main>
+<script>
+(function () {
+  var root = document.documentElement, KEY = 'crossverse-test-steps';
+  // Language: the phone's language, or the one picked with the button.
+  var pick = null; try { pick = localStorage.getItem('crossverse-test-lang'); } catch (e) {}
+  root.lang = pick || ((navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en');
+  document.getElementById('lang').onclick = function () {
+    root.lang = root.lang === 'es' ? 'en' : 'es';
+    try { localStorage.setItem('crossverse-test-lang', root.lang); } catch (e) {}
+  };
+  // Not an Android phone: say so (the steps still show, for anyone reading on a computer).
+  if (!/android/i.test(navigator.userAgent)) document.getElementById('notandroid').classList.add('show');
+  // Step 3 opens the Play Store APP itself on Android (falls back to the web page if it can't).
+  if (/android/i.test(navigator.userAgent)) {
+    document.getElementById('install').href = 'intent://details?id=com.crossverse.app#Intent;scheme=market;package=com.android.vending;' +
+      'S.browser_fallback_url=' + encodeURIComponent('https://play.google.com/store/apps/details?id=com.crossverse.app') + ';end';
+  }
+  // Ticks: a step turns green once tapped, and stays green if they come back.
+  var done = {}; try { done = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  function paint() { for (var i = 1; i <= 3; i++) document.getElementById('s' + i).classList.toggle('done', !!done[i]); }
+  paint();
+  Array.prototype.forEach.call(document.querySelectorAll('a[data-step]'), function (a) {
+    a.addEventListener('click', function () { done[a.dataset.step] = 1; try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} paint(); });
+  });
+})();
+</script>
+</body>
+</html>
